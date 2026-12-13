@@ -46,6 +46,7 @@ watch.addEventListener('click', event => {
   event.preventDefault();
   dialog.showModal();
   updatePreview();
+  if (!trailer.poster) trailer.poster = trailer.dataset.poster;
   if (!trailer.src) trailer.src = watch.href;
   trailer.currentTime = 0;
   trailer.play().catch(() => {});

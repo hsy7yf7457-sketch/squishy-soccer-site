@@ -20,8 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/kickoff.webp" as="image">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=2">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -43,7 +43,7 @@
             <g fill="#ff9da7"><ellipse cx="20" cy="39" rx="5" ry="2.5"/><ellipse cx="55" cy="39" rx="5" ry="2.5"/></g>
           </svg>
         </a>
-        <nav aria-label="Main"><a href="#play-guide">How to play</a><a href="#arenas">Arenas</a><a href="#faq">FAQ</a></nav>
+        <nav aria-label="Main"><a href="#play-guide">How to play</a><a href="#arenas">Arenas</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a></nav>
       </header>
       <div class="intro">
         <h1>
@@ -85,6 +85,40 @@
         <figure><img src="assets/neon.webp" width="512" height="512" loading="lazy" alt="Futuristic pitch lit by neon signs"><figcaption>Neon Circuit</figcaption></figure>
       </div>
     </section>
+    <section class="gallery" id="gallery" aria-labelledby="screenshots">
+      <div class="gallery-head">
+        <h2 id="screenshots">Screenshots</h2>
+        <label class="language" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <select aria-label="Screenshot language">
+            <option value="en" lang="en">English</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="es" lang="es">Español</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="fi" lang="fi">Suomi</option>
+            <option value="sv" lang="sv">Svenska</option>
+          </select>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </label>
+      </div>
+      <div class="reel">
+        <button class="round prev" type="button" aria-label="Previous screenshots" hidden><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="shots">
+          <a href="assets/gallery/en/goal-large.webp"><img src="assets/gallery/en/goal.webp" width="528" height="1147" loading="lazy" alt="Score in style. A goal explodes in pink and blue sparks at Neon Circuit."></a>
+          <a href="assets/gallery/en/squad-large.webp"><img src="assets/gallery/en/squad.webp" width="528" height="1147" loading="lazy" alt="Make them yours. A glittery bunny, a golden cat and a fluffy puppy in the squad editor."></a>
+          <a href="assets/gallery/en/sumo-large.webp"><img src="assets/gallery/en/sumo.webp" width="528" height="1147" loading="lazy" alt="Sumo showdown. A pink Squishy tumbles out of the ring at Glacier Keep."></a>
+          <a href="assets/gallery/en/friends-large.webp"><img src="assets/gallery/en/friends.webp" width="528" height="1147" loading="lazy" alt="Pass and Play. Two teams face off on one phone."></a>
+          <a href="assets/gallery/en/aim-large.webp"><img src="assets/gallery/en/aim.webp" width="528" height="1147" loading="lazy" alt="Line up your shots. Three Squishies aim for the golden ball at King’s Court."></a>
+          <a href="assets/gallery/en/ranks-large.webp"><img src="assets/gallery/en/ranks.webp" width="528" height="1147" loading="lazy" alt="Climb the ranks. Global and country leaderboards show trophies beside each player."></a>
+          <a href="assets/gallery/en/arenas-large.webp"><img src="assets/gallery/en/arenas.webp" width="528" height="1147" loading="lazy" alt="From ice to fire. Glacier Keep and Volcano Crater are two of four arenas."></a>
+          <a href="assets/gallery/en/master-large.webp"><img src="assets/gallery/en/master.webp" width="528" height="1147" loading="lazy" alt="Can you beat Master? Choose one of four offline opponents."></a>
+        </div>
+        <button class="round next" type="button" aria-label="Next screenshots" hidden><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="pages" role="group" aria-label="Gallery positions"></div>
+    </section>
     <section class="faq" id="faq" aria-labelledby="questions">
       <h2 id="questions">FAQ</h2>
       <details><summary>Where can I play?</summary><p>Squishy Soccer is coming soon to the App Store for iPhone. It’s free to play, with optional in-app purchases for coins and cosmetics.</p></details>
@@ -95,9 +129,18 @@
     </section>
   </main>
   <footer><span>© 2026 Elias Aalto</span><div class="links"><a href="privacy/">Privacy</a><a href="licences/">Licences</a><a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
-  <dialog aria-label="Squishy Soccer trailer">
+  <dialog id="cinema" aria-label="Squishy Soccer trailer">
     <button class="round close" type="button" aria-label="Close trailer" autofocus><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7 25 25M25 7 7 25" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button>
     <video id="trailer" data-poster="assets/ready.jpg" width="720" height="1560" playsinline controls preload="none" aria-label="30-second trailer with music and sound effects"></video>
+  </dialog>
+  <dialog id="viewer" aria-label="Game screenshot">
+    <button class="round close" type="button" aria-label="Close screenshot" autofocus><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7 25 25M25 7 7 25" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></button>
+    <img alt="" width="990" height="2151">
+    <div class="viewer-controls">
+      <button class="round prev" type="button" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span role="status"></span>
+      <button class="round next" type="button" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
   </dialog>
 </body>
 </html>

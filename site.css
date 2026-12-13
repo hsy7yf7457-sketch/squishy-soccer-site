@@ -195,6 +195,7 @@ li p,.faq p { font-size: clamp(16px,1.27vw,19px); color: #315577; font-weight: 5
 .arenas {
   color: white;
   position: relative;
+  z-index: 1;
   isolation: isolate;
   padding: clamp(68px,7vw,120px) 4% clamp(80px,8vw,140px);
   background: radial-gradient(ellipse at 50% 70%,#048efd,#0264cf 60%,#06429c);
@@ -213,6 +214,124 @@ figure { text-align: center }
 figure img { aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 13px 10px #00266368); transition: transform .28s ease }
 figure:hover img { transform: translateY(-9px) rotate(3deg) }
 figcaption { font: 400 clamp(22px,2.2vw,34px)/1.2 var(--display); text-shadow: 0 .1em #053672; margin-top: .55em }
+.gallery {
+  --gutter: clamp(14px,1.55vw,24px);
+  --slots: 4;
+  --side: clamp(66px,6.2vw,96px);
+  margin-top: -3vw;
+  scroll-margin-top: -3vw;
+  padding: calc(3vw + clamp(54px,5vw,88px)) 2% 28px;
+  background: radial-gradient(ellipse at 50% 52%,#96eaff 0%,#d4f6ff 48%,var(--mist) 65%);
+}
+.gallery-head,.reel { position: relative; max-width: 1330px; margin-inline: auto }
+.gallery-head { display: flex; justify-content: center; align-items: center; margin-bottom: clamp(20px,2.1vw,36px) }
+.gallery-head h2 { margin: 0 }
+.language {
+  position: absolute;
+  right: var(--side);
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  background: white;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 2px #9adcfa,0 3px #8bd1ef;
+}
+.language:focus-within { outline: 3px solid #ff7b00 }
+.language svg { position: absolute; width: 21px; height: 21px; left: 13px; pointer-events: none; color: #006dcf }
+.language svg:last-child { left: auto; right: 12px; width: 17px }
+.language select {
+  appearance: none;
+  color: inherit;
+  background: transparent;
+  border: none;
+  font: 400 18px/1.1 var(--display);
+  padding: 0 32px 0 42px;
+  height: 44px;
+  cursor: pointer;
+  outline: none;
+}
+.reel { padding-inline: var(--side) }
+.shots {
+  display: flex;
+  gap: var(--gutter);
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-block: 14px 28px;
+}
+.shots::-webkit-scrollbar { display: none }
+.shots a {
+  flex: 0 0 calc((100% + var(--gutter)) / var(--slots) - var(--gutter));
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 4px solid var(--ink);
+  border-radius: clamp(18px,2vw,30px);
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 5px #04203e,0 19px 16px -11px #006dbb70;
+  cursor: zoom-in;
+  transition: transform .18s ease;
+}
+.shots a:focus-visible { border-color: #ff9a00; outline: 0 }
+@media (hover: hover) { .shots a:hover { transform: translateY(-7px) } }
+.prev svg { transform: rotate(90deg) }
+.next svg { transform: rotate(-90deg) }
+.reel .round { position: absolute; top: 50%; translate: 0 -60%; width: clamp(46px,4vw,60px); z-index: 1 }
+.reel .prev { left: 0 }
+.reel .next { right: 0 }
+.pages { display: flex; justify-content: center }
+.pages button { border: 0; background: transparent; padding: 15px 6px }
+.pages button::before { content: ""; display: block; width: 11px; height: 11px; background: #8bc6e6; border-radius: 14px; transition: width .18s }
+.pages button[aria-current]::before { background: #007be4; width: 29px }
+.pages button:hover::before { background: var(--ink) }
+#viewer {
+  width: min(86vw,37vh,540px);
+  width: min(86vw,37dvh,540px);
+  margin-block: auto;
+  transform: translateY(-2vh);
+  touch-action: pan-y pinch-zoom;
+}
+#viewer img { border-radius: 16px; background-size: cover }
+.viewer-controls {
+  position: absolute;
+  inset: auto 0 -60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  color: white;
+  font: 400 22px var(--display);
+  white-space: nowrap;
+}
+.viewer-controls .round { width: 46px; flex-shrink: 0 }
+@media (max-width: 1000px) { .gallery { --slots: 3 } }
+@media (max-width: 800px) {
+  .gallery { --slots: 2; padding-inline: 3% }
+  .gallery-head { flex-direction: column; gap: 19px }
+  .language { position: relative; right: auto }
+}
+@media (max-width: 580px) {
+  .gallery { --slots: 1; --side: 16%; --side: max(16%,50% - 16svh); padding-inline: 0; padding-bottom: 0 }
+  .reel { padding: 0 }
+  .shots {
+    padding-inline: var(--side);
+    scroll-padding-inline: var(--side);
+    mask-image: linear-gradient(90deg, #0003, black var(--side), black calc(100% - var(--side)), #0003);
+  }
+  .reel .prev { left: 2% }
+  .reel .next { right: 2% }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 4/5) {
+  #viewer { width: 39dvh; transform: none }
+  #viewer .close { right: -70px; top: 0 }
+  .viewer-controls { inset: 50% -70px auto; transform: translateY(-50%); justify-content: space-between; pointer-events: none }
+  .viewer-controls .round { pointer-events: auto }
+  .viewer-controls span { position: absolute; left: 50%; top: calc(44dvh + 22px); transform: translateX(-50%); font-size: 15px }
+}
+@media (max-height: 640px) and (max-aspect-ratio: 4/5) {
+  #viewer { width: calc(44dvh - 48px); transform: translateY(-20px) }
+}
 .faq { max-width: 830px; margin: auto; padding: clamp(56px,6vw,105px) 5% clamp(75px,9vw,140px); box-sizing: content-box }
 details { border-bottom: 2px solid #bddff0 }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 1em; padding: .9em 0; list-style: none; font: 400 clamp(21px,2vw,29px)/1.2 var(--display) }
@@ -250,7 +369,7 @@ dialog video { border-radius: 16px; max-height: 88vh; max-height: 88dvh }
   .hero::before { display: none }
   header { top: 14px; left: 6%; right: 6%; justify-content: space-between; max-width: 530px; margin: auto; gap: 8px }
   .mascot { width: 48px }
-  nav { gap: clamp(18px,5vw,38px); font-size: clamp(16px,4.35vw,22px) }
+  nav { gap: clamp(12px,4vw,32px); font-size: clamp(16px,4.35vw,22px) }
   .intro { position: relative; inset: 0 0 auto; width: 100%; padding-top: clamp(88px,13vw,100px) }
   h1 { width: min(76%,395px) }
   .intro p { font-size: clamp(20px,5.2vw,28px); margin: 5vw 0 4vw }
@@ -271,6 +390,11 @@ dialog video { border-radius: 16px; max-height: 88vh; max-height: 88dvh }
   figcaption { font-size: clamp(18px,4.8vw,26px) }
   .faq { padding-inline: 7% }
   .faq p { padding-right: 1em }
+}
+@media (max-width: 365px) {
+  header { left: 4%; right: 4% }
+  .mascot { width: 39px }
+  nav { gap: 3vw }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

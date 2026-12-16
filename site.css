@@ -84,7 +84,8 @@ h1 { width: 92%; position: relative; transform: rotate(-4deg); filter: drop-shad
   align-items: center;
   justify-content: center;
   gap: .45em;
-  font-size: 2.15vw;
+  font: 400 clamp(21px,1.8vw,28px)/1.15 var(--display);
+  margin-top: 1.5em;
   padding: .56em 1.18em .74em;
   color: var(--ink);
   border: max(3px,.127em) solid var(--ink);
@@ -97,22 +98,17 @@ h1 { width: 92%; position: relative; transform: rotate(-4deg); filter: drop-shad
 .watch:hover { transform: translateY(-4px) scale(1.035) }
 .watch:active { transform: translateY(3px) scale(.98) }
 .watch svg { width: 1.05em; height: 1.05em; fill: white; stroke: var(--ink); stroke-width: 3px; filter: drop-shadow(0 2px var(--ink)) }
-.availability {
-  position: absolute;
-  top: calc(clamp(18px, 2vw, 48px) - 1.1vw);
-  right: -53.3vw;
-  width: max-content;
-  display: flex;
-  align-items: center;
-  gap: .55em;
-  padding: .63em 1em;
-  font-size: clamp(16px,1.3vw,30px);
-  background: #052d61dd;
-  border: 1.5px solid #fff9;
-  box-shadow: 0 3px 0 #06316060;
-  border-radius: 2em;
+.download {
+  display: block;
+  width: clamp(210px, 22vw, 390px);
+  margin-top: .5vw;
+  border-radius: 6% / 18%;
+  transition: transform .16s ease;
 }
-.availability svg { height: 1.25em; width: .84em }
+.download img { height: auto }
+.download:hover { transform: translateY(-3px) }
+.download:active { transform: translateY(2px) }
+.faq p a { font-weight: 700; text-decoration: underline; text-underline-offset: .15em }
 .wave { position: absolute; width: 100%; height: 6vw; bottom: -1px; left: 0; fill: var(--mist); pointer-events: none }
 .round {
   padding: 0;
@@ -373,8 +369,8 @@ dialog video { border-radius: 16px; max-height: 88vh; max-height: 88dvh }
   .intro { position: relative; inset: 0 0 auto; width: 100%; padding-top: clamp(88px,13vw,100px) }
   h1 { width: min(76%,395px) }
   .intro p { font-size: clamp(20px,5.2vw,28px); margin: 5vw 0 4vw }
-  .watch { font-size: clamp(21px,5.6vw,27px) }
-  .availability { margin-top: 20px; position: static; font-size: clamp(15px,3.8vw,18px); padding: 0; border: 0; box-shadow: none; background: transparent; text-shadow: 0 2px 0 #034d93, 0 0 9px #0051ce }
+  .watch { display: flex; width: fit-content; margin-inline: auto; font-size: clamp(21px,5.6vw,27px) }
+  .download { width: min(60vw, 295px); margin: 1.5vw 0 3vw }
   .wave { height: 10vw }
   .down { bottom: 2vw }
   .guide { display: flex; flex-direction: column; gap: 54px; padding: 74px 7% 81px }

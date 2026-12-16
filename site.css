@@ -46,13 +46,7 @@ header {
   position: absolute;
   top: clamp(18px, 2vw, 48px);
   left: 4.5%;
-  display: flex;
-  align-items: center;
-  gap: clamp(22px, 2.5vw, 65px);
 }
-.mascot { width: clamp(54px, 4.35vw, 96px); transition: transform .24s }
-.mascot svg { display: block; filter: drop-shadow(0 3px 0 #0143858c) }
-.mascot:hover { transform: rotate(-12deg) scale(1.09) }
 nav { display: flex; gap: clamp(22px, 2.55vw, 66px); font-size: clamp(18px, 1.5vw, 36px) }
 nav a { padding-block: .6em; text-shadow: 0 2px 0 #0558ac }
 nav a:hover,footer a:hover { color: #ffea48 }
@@ -363,9 +357,8 @@ dialog video { border-radius: 16px; max-height: 88vh; max-height: 88dvh }
   .hero { height: auto; padding-bottom: 82vw; background: linear-gradient(#006bee, #007efa 45%, #00a2ff); overflow-x: clip }
   .key-art { width: 170%; height: auto; inset: auto -4% 0 auto; -webkit-mask-image: linear-gradient(transparent, black 24%); mask-image: linear-gradient(transparent, black 24%) }
   .hero::before { display: none }
-  header { top: 14px; left: 6%; right: 6%; justify-content: space-between; max-width: 530px; margin: auto; gap: 8px }
-  .mascot { width: 48px }
-  nav { gap: clamp(12px,4vw,32px); font-size: clamp(16px,4.35vw,22px) }
+  header { top: 14px; left: 6%; right: 6%; max-width: 530px; margin: auto }
+  nav { justify-content: space-between; gap: 12px; font-size: clamp(16px,4.35vw,22px) }
   .intro { position: relative; inset: 0 0 auto; width: 100%; padding-top: clamp(88px,13vw,100px) }
   h1 { width: min(76%,395px) }
   .intro p { font-size: clamp(20px,5.2vw,28px); margin: 5vw 0 4vw }
@@ -389,7 +382,6 @@ dialog video { border-radius: 16px; max-height: 88vh; max-height: 88dvh }
 }
 @media (max-width: 365px) {
   header { left: 4%; right: 4% }
-  .mascot { width: 39px }
   nav { gap: 3vw }
 }
 @media (prefers-reduced-motion: reduce) {

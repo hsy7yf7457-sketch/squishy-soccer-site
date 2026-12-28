@@ -66,7 +66,7 @@ h1 { width: 92%; position: relative; transform: rotate(-4deg); filter: drop-shad
 .s2 { right: 0; top: -13%; width: 6%; height: 18% }
 @keyframes twinkle { 0%, 74%, 100% { transform: scale(.8) } 86% { transform: scale(1.25) rotate(15deg) } }
 .intro p {
-  margin: 2vw 0 1.75vw;
+  margin: 2vw 0 .4vw;
   color: white;
   font-size: 2.18vw;
   text-shadow: 0 .11em 0 #014891, 0 0 .5em #0560bb;
@@ -94,14 +94,19 @@ h1 { width: 92%; position: relative; transform: rotate(-4deg); filter: drop-shad
 .watch svg { width: 1.05em; height: 1.05em; fill: white; stroke: var(--ink); stroke-width: 3px; filter: drop-shadow(0 2px var(--ink)) }
 .download {
   display: block;
-  width: clamp(210px, 22vw, 390px);
-  margin-top: .5vw;
+  width: clamp(235px, 25vw, 445px);
   border-radius: 6% / 18%;
   transition: transform .16s ease;
 }
 .download img { height: auto }
 .download:hover { transform: translateY(-3px) }
 .download:active { transform: translateY(2px) }
+.availability {
+  font-size: clamp(16px, 1.48vw, 28px);
+  text-shadow: 0 .1em 0 #014891, 0 0 .5em #0560bb;
+  -webkit-text-stroke: .09em #07437c;
+  paint-order: stroke fill;
+}
 .faq p a { font-weight: 700; text-decoration: underline; text-underline-offset: .15em }
 .wave { position: absolute; width: 100%; height: 6vw; bottom: -1px; left: 0; fill: var(--mist); pointer-events: none }
 .round {
@@ -361,9 +366,10 @@ dialog video { border-radius: 16px; max-height: 88vh; max-height: 88dvh }
   nav { justify-content: space-between; gap: 12px; font-size: clamp(16px,4.35vw,22px) }
   .intro { position: relative; inset: 0 0 auto; width: 100%; padding-top: clamp(88px,13vw,100px) }
   h1 { width: min(76%,395px) }
-  .intro p { font-size: clamp(20px,5.2vw,28px); margin: 5vw 0 4vw }
+  .intro p { font-size: clamp(20px,5.2vw,28px); margin: 5vw 0 1vw }
   .watch { display: flex; width: fit-content; margin-inline: auto; font-size: clamp(21px,5.6vw,27px) }
-  .download { width: min(60vw, 295px); margin: 1.5vw 0 3vw }
+  .download { width: min(69vw, 338px) }
+  .availability { font-size: clamp(16px, 4.3vw, 22px); margin-bottom: 3vw }
   .wave { height: 10vw }
   .down { bottom: 2vw }
   .guide { display: flex; flex-direction: column; gap: 54px; padding: 74px 7% 81px }
